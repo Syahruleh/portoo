@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Syahrul Efendi Harahap — IT Support Specialist</title>
+    <meta
+      name="description"
+      content="Portfolio Syahrul Efendi Harahap — IT Support Specialist berpengalaman mengelola infrastruktur IT 1000+ workstation."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ============ VARIABEL WARNA (ubah di sini kalau mau ganti tema) ============ */
+      :root {
+        --bg: #0e1116; /* background utama */
+        --bg-alt: #171c23; /* background section selang-seling */
+        --card: #1e252f; /* background kartu */
+        --gold: #5aa9e6; /* aksen emas */
+        --gold-light: #8ac0ef; /* emas terang */
+        --text: #e6edf3; /* teks utama */
+        --muted: #8b949e; /* teks redup */
+        --border: rgba(90, 169, 230, 0.2);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", sans-serif;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+      ::selection {
+        background: var(--gold);
+        color: #0d1117;
+      }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+      img {
+        max-width: 100%;
+      }
+
+      /* ============ ANIMASI REVEAL ============ */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ============ NAVBAR ============ */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 100;
+        padding: 18px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.3s;
+        background: transparent;
+      }
+      nav.scrolled {
+        background: rgba(13, 17, 23, 0.9);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 8%;
+      }
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        color: var(--gold);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--text);
+      }
+      .nav-links {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.92rem;
+        transition: 0.3s;
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--gold);
+        font-size: 1.6rem;
+        cursor: pointer;
+      }
+
+      /* ============ HERO ============ */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 60px;
+        padding: 120px 8% 60px;
+        flex-wrap: wrap;
+        background: radial-gradient(
+          ellipse at 70% 20%,
+          rgba(212, 175, 55, 0.07),
+          transparent 55%
+        );
+      }
+      .hero-text {
+        flex: 1;
+        min-width: 320px;
+        max-width: 640px;
+      }
+      .greet {
+        color: var(--gold);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        margin-bottom: 14px;
+      }
+      .hero h1 {
+        font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+        line-height: 1.15;
+        margin-bottom: 6px;
+        background: linear-gradient(120deg, var(--text) 30%, var(--gold-light));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero .role {
+        font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+        color: var(--gold);
+        margin-bottom: 18px;
+        font-weight: 500;
+      }
+      .hero .tagline {
+        color: var(--muted);
+        font-size: 1.02rem;
+        margin-bottom: 32px;
+        max-width: 520px;
+      }
+      .btn-row {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 13px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: 0.3s;
+        display: inline-block;
+      }
+      .btn-gold {
+        background: linear-gradient(120deg, var(--gold), var(--gold-light));
+        color: #0d1117;
+        border: 1px solid transparent;
+      }
+      .btn-gold:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.35);
+      }
+      .btn-outline {
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+      .btn-outline:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+        transform: translateY(-3px);
+      }
+      .stats {
+        display: flex;
+        gap: 40px;
+        margin-top: 44px;
+        flex-wrap: wrap;
+      }
+      .stat-num {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        color: var(--gold);
+        font-weight: 700;
+      }
+      .stat-label {
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* ✏️ GANTI FOTO: cari komentar di bagian HTML bawah */
+      .photo-frame {
+        width: 290px;
+        height: 290px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--gold),
+          #7a5f1d 50%,
+          var(--gold-light)
+        );
+        padding: 6px;
+        box-shadow: 0 0 70px rgba(212, 175, 55, 0.22);
+        animation: float 6s ease-in-out infinite;
+        flex-shrink: 0;
+      }
+      .photo-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 25%, #22272f, #0d1117 70%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .photo-inner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+      .avatar-initials {
+        font-family: "Playfair Display", serif;
+        font-size: 4.6rem;
+        color: var(--gold);
+        letter-spacing: 4px;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-14px);
+        }
+      }
+
+      /* ============ SECTION UMUM ============ */
+      section {
+        padding: 100px 8%;
+      }
+      .alt {
+        background: var(--bg-alt);
+      }
+      .sec-head {
+        margin-bottom: 56px;
+      }
+      .sec-eyebrow {
+        color: var(--gold);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        margin-bottom: 8px;
+      }
+      .sec-title {
+        font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      }
+      .sec-line {
+        width: 70px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+        margin-top: 16px;
+      }
+
+      /* ============ ABOUT ============ */
+      .about-text {
+        max-width: 820px;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      .about-text strong {
+        color: var(--text);
+      }
+      .about-text .gold {
+        color: var(--gold);
+      }
+
+      /* ============ SKILLS ============ */
+      .skill-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 26px;
+      }
+      .skill-card {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        padding: 34px 28px;
+        transition: 0.35s;
+      }
+      .skill-card:hover {
+        border-color: var(--border);
+        transform: translateY(-8px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      }
+      .skill-icon {
+        font-size: 2rem;
+        margin-bottom: 16px;
+      }
+      .skill-card h3 {
+        font-size: 1.25rem;
+        color: var(--gold-light);
+        margin-bottom: 16px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+      .tag {
+        background: rgba(212, 175, 55, 0.08);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 5px 13px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        transition: 0.3s;
+      }
+      .tag:hover {
+        background: rgba(212, 175, 55, 0.2);
+      }
+
+      /* ============ TIMELINE ============ */
+      .timeline {
+        position: relative;
+        max-width: 820px;
+        padding-left: 40px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        background: linear-gradient(
+          180deg,
+          var(--gold),
+          rgba(212, 175, 55, 0.05)
+        );
+      }
+      .t-item {
+        position: relative;
+        margin-bottom: 44px;
+      }
+      .t-item::before {
+        content: "";
+        position: absolute;
+        left: -38px;
+        top: 8px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--gold);
+        box-shadow: 0 0 14px rgba(212, 175, 55, 0.7);
+      }
+      .t-item h3 {
+        font-size: 1.3rem;
+        margin-bottom: 4px;
+      }
+      .t-company {
+        color: var(--gold);
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+      .t-meta {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin: 4px 0 14px;
+      }
+      .t-item ul {
+        padding-left: 20px;
+        color: var(--muted);
+      }
+      .t-item li {
+        margin-bottom: 8px;
+      }
+
+      /* ============ PROJECTS ============ */
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 26px;
+      }
+      .project-card {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        padding: 30px;
+        transition: 0.35s;
+        display: flex;
+        flex-direction: column;
+      }
+      .project-card:hover {
+        border-color: var(--border);
+        transform: translateY(-8px);
+      }
+      .project-card .p-num {
+        font-family: "Playfair Display", serif;
+        color: var(--gold);
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+      }
+      .project-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+        line-height: 1.4;
+      }
+      .project-card p {
+        color: var(--muted);
+        font-size: 0.93rem;
+        margin-bottom: 20px;
+        flex: 1;
+      }
+      .featured-badge {
+        display: inline-block;
+        background: linear-gradient(120deg, var(--gold), var(--gold-light));
+        color: #0d1117;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 50px;
+        margin-bottom: 14px;
+        letter-spacing: 1px;
+      }
+
+      /* ============ LEADERSHIP ============ */
+      .lead-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 26px;
+      }
+      .lead-card {
+        background: var(--card);
+        border-left: 3px solid var(--gold);
+        border-radius: 12px;
+        padding: 30px;
+        transition: 0.3s;
+      }
+      .lead-card:hover {
+        transform: translateY(-6px);
+      }
+      .lead-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 6px;
+      }
+      .lead-org {
+        color: var(--gold);
+        font-size: 0.92rem;
+      }
+      .lead-meta {
+        color: var(--muted);
+        font-size: 0.83rem;
+        margin: 4px 0 14px;
+      }
+      .lead-card p {
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+
+      /* ============ EDUCATION ============ */
+      .edu-card {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        padding: 38px;
+        max-width: 820px;
+      }
+      .edu-card h3 {
+        font-size: 1.35rem;
+        margin-bottom: 4px;
+      }
+      .edu-card .deg {
+        color: var(--gold);
+        margin-bottom: 4px;
+      }
+      .edu-card .year {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-bottom: 18px;
+      }
+      .edu-card p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .edu-card em {
+        color: var(--text);
+      }
+
+      /* ============ CONTACT ============ */
+      .contact-wrap {
+        text-align: center;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 40px;
+      }
+      .contact-links a {
+        border: 1px solid var(--border);
+        border-radius: 50px;
+        padding: 12px 24px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: 0.3s;
+      }
+      .contact-links a:hover {
+        background: var(--gold);
+        color: #0d1117;
+        transform: translateY(-3px);
+      }
+
+      footer {
+        text-align: center;
+        padding: 36px 8%;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      footer .gold {
+        color: var(--gold);
+      }
+
+      /* ============ RESPONSIVE ============ */
+      @media (max-width: 820px) {
+        .nav-links {
+          position: fixed;
+          top: 58px;
+          right: -100%;
+          flex-direction: column;
+          background: rgba(13, 17, 23, 0.97);
+          width: 70%;
+          height: 100vh;
+          padding: 40px 30px;
+          gap: 22px;
+          transition: 0.4s;
+          border-left: 1px solid var(--border);
+        }
+        .nav-links.open {
+          right: 0;
+        }
+        .hamburger {
+          display: block;
+        }
+        .hero {
+          flex-direction: column-reverse;
+          text-align: center;
+          padding-top: 110px;
+        }
+        .hero .tagline {
+          margin: 0 auto 32px;
+        }
+        .btn-row {
+          justify-content: center;
+        }
+        .stats {
+          justify-content: center;
+        }
+        .photo-frame {
+          width: 220px;
+          height: 220px;
+        }
+        section {
+          padding: 70px 6%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <nav id="navbar">
+      <a href="#beranda" class="logo">SEH<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#keahlian">Keahlian</a></li>
+        <li><a href="#pengalaman">Pengalaman</a></li>
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger">☰</button>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero" id="beranda">
+      <div class="hero-text reveal visible">
+        <h1>Syahrul Efendi Harahap</h1>
+        <p class="role">IT Support Specialist</p>
+        <p class="tagline">
+          Mengelola infrastruktur IT skala enterprise — memastikan 1000+
+          workstation dan pengguna tetap terhubung, aman, dan berjalan optimal
+          setiap hari.
+        </p>
+        <div class="btn-row">
+          <a href="#kontak" class="btn btn-gold">Hubungi Saya</a>
+          <a
+            href="https://linkedin.com/in/syahrul-efendi-harahap"
+            target="_blank"
+            class="btn btn-outline"
+            >LinkedIn ↗</a
+          >
+        </div>
+        <div class="stats">
+          <div>
+            <div class="stat-num">2</div>
+            <div class="stat-label">Tahun Pengalaman</div>
+          </div>
+          <div>
+            <div class="stat-num">1000+</div>
+            <div class="stat-label">Workstation</div>
+          </div>
+          <div>
+            <div class="stat-num">1000+</div>
+            <div class="stat-label">Pengguna</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✏️ GANTI FOTO DI SINI:
+       1. Letakkan file foto (misal: foto.jpg) satu folder dengan index.html
+       2. Hapus baris <div class="avatar-initials">SEH</div>
+       3. Ganti dengan: <img src="foto.jpg" alt="Foto Syahrul">
+       Selesai! Bingkai emas & efeknya otomatis menyesuaikan. -->
+      <div class="photo-frame reveal visible">
+        <div class="photo-inner">
+          <img src="pass.jpg" alt="Foto Syahrul" />
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= TENTANG ================= -->
+    <section id="tentang" class="alt">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">Tentang Saya</p>
+        <h2 class="sec-title">Profil Singkat</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="about-text reveal">
+        <p>
+          Sarjana Ilmu Komputer <strong>Universitas Riau</strong> dengan
+          pengalaman <span class="gold">2 tahun</span> mengelola infrastruktur
+          IT skala besar di
+          <strong>PT. Riau Sakti United Plantation (Sambu Group)</strong>.
+          Bertanggung jawab penuh atas
+          <span class="gold">1000+ workstation</span> dan dukungan teknis untuk
+          1000+ pengguna dengan rata-rata
+          <span class="gold">5+ keluhan harian</span> yang ditangani.
+        </p>
+        <br />
+        <p>
+          Tugas utama : Membangun, mengelola dan merawat infrastruktur IT agar
+          selalu <strong>tersedia, aman dan berperforma tinggi</strong> — mulai
+          dari perencanaan jaringan, instalasi hingga troubleshooting tingkat
+          lanjut.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="keahlian">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">Keahlian</p>
+        <h2 class="sec-title">Bidang Keahlian Teknis</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-card reveal">
+          <div class="skill-icon">🌐</div>
+          <h3>Hardware & Networking</h3>
+          <div class="tags">
+            <span class="tag">TCP/IP</span><span class="tag">DNS</span
+            ><span class="tag">DHCP</span> <span class="tag">VPN</span
+            ><span class="tag">LAN/WAN</span><span class="tag">Cisco</span>
+            <span class="tag">Routing</span
+            ><span class="tag">Router/Switch</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">💻</div>
+          <h3>Systems & Server</h3>
+          <div class="tags">
+            <span class="tag">Windows OS</span><span class="tag">Linux</span
+            ><span class="tag">macOS</span> <span class="tag">Server Admin</span
+            ><span class="tag">Patching</span>
+            <span class="tag">Monitoring</span><span class="tag">Security</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon">📡</div>
+          <h3>Infrastructure</h3>
+          <div class="tags">
+            <span class="tag">CCTV</span><span class="tag">Fingerprint</span>
+            <span class="tag">Wireless Radio Link</span
+            ><span class="tag">Software License</span>
+            <span class="tag">Hardware Inventory</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PENGALAMAN ================= -->
+    <section id="pengalaman" class="alt">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">Pengalaman</p>
+        <h2 class="sec-title">Perjalanan Karier</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="timeline">
+        <div class="t-item reveal">
+          <h3>IT Support</h3>
+          <div class="t-company">
+            PT. Riau Sakti United Plantation (Sambu Group)
+          </div>
+          <div class="t-meta">2025 – Sekarang • Pulau Burung, Riau</div>
+          <ul>
+            <li>
+              Mengelola dan mengoptimalkan infrastruktur IT untuk
+              <strong style="color: var(--gold)">1000+ workstation</strong>
+              serta dukungan teknis 1000+ pengguna dengan penanganan 5+ keluhan
+              eskalasi harian.
+            </li>
+            <li>
+              Memasang, mengonfigurasi, dan melakukan troubleshooting jaringan,
+              sistem CCTV, mesin absensi fingerprint dan wireless radio link
+              (TCP/IP, DNS, DHCP, VPN, routing Cisco).
+            </li>
+            <li>
+              Investigasi root cause gangguan, administrasi server rutin,
+              pembaruan sistem, security patching serta monitoring performa.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROYEK ================= -->
+    <section id="proyek">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">Proyek</p>
+        <h2 class="sec-title">Proyek yang Dikerjakan</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="project-grid">
+        <div class="project-card reveal">
+          <div class="p-num">01</div>
+          <h3>Pembangunan Infrastruktur Jaringan Skala Enterprise</h3>
+          <p>
+            installasi dan konfigurasi jaringan untuk 1000+ workstation di
+            lingkungan operasional Sambu Group. mencakup konfigurasi TCP/IP,
+            DNS, DHCP, VPN serta routing dan switching berbasis Cisco.
+          </p>
+          <div class="tags">
+            <span class="tag">Cisco</span><span class="tag">TCP/IP</span
+            ><span class="tag">VPN</span><span class="tag">LAN/WAN</span>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="p-num">02</div>
+          <h3>Sistem CCTV & Wireless Radio Link</h3>
+          <p>
+            Instalasi dan konfigurasi sistem pengawasan CCTV serta wireless
+            radio link untuk area operasional yang luas, memastikan monitoring
+            berjalan real-time dan koneksi antar-lokasi tetap stabil.
+          </p>
+          <div class="tags">
+            <span class="tag">CCTV</span><span class="tag">Radio Link</span
+            ><span class="tag">Networking</span>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="p-num">03</div>
+          <h3>Mesin Absensi Fingerprint Terintegrasi</h3>
+          <p>
+            Implementasi mesin absensi fingerprint yang terhubung ke jaringan
+            perusahaan, termasuk konfigurasi, pengujian dan pemeliharaan rutin
+            untuk seluruh karyawan.
+          </p>
+          <div class="tags">
+            <span class="tag">Fingerprint</span
+            ><span class="tag">Integration</span
+            ><span class="tag">Troubleshooting</span>
+          </div>
+        </div>
+        <div class="project-card reveal">
+          <div class="p-num">04</div>
+          <span class="featured-badge">★ THESIS (FEATURED)</span>
+          <h3>Sistem prediksi kelulusan beasiswa KIP Kuliah</h3>
+          <p>
+            Riset skripsi: implementasi algoritma Machine Learning
+            <em>Random Forest</em> untuk menentukan kelulusan penerima beasiswa
+            KIP-Kuliah di Universitas Riau.
+          </p>
+          <div class="tags">
+            <span class="tag">Machine Learning</span
+            ><span class="tag">Random Forest</span
+            ><span class="tag">Data Science</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LEADERSHIP ================= -->
+    <section id="leadership" class="alt">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">Kepemimpinan</p>
+        <h2 class="sec-title">Pengalaman Organisasi</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="lead-grid">
+        <div class="lead-card reveal">
+          <h3>Kepala bidang Kaderisasi</h3>
+          <div class="lead-org">BPW 1 PDKN</div>
+          <div class="lead-meta">
+            Jul 2023 – Jul 2025 • Cakupan 5 Provinsi (Aceh, Sumatra Utara,
+            Sumatra Barat, Riau Kepulauan Riau)
+          </div>
+          <p>
+            Memimpin pengembangan kader lintas 5 provinsi dan merancang sistem
+            regenerasi kepemimpinan organisasi.
+          </p>
+        </div>
+        <div class="lead-card reveal">
+          <h3>Ketua Umum</h3>
+          <div class="lead-org">Formadiksi Unri</div>
+          <div class="lead-meta">Apr 2021 – Jul 2022 • 5.000+ Anggota</div>
+          <p>
+            Memimpin strategi organisasi dengan 5.000+ anggota di Universitas
+            Riau, mengelola program kerja dan koordinasi lintas divisi,
+            membangun hubungan internal dan external yang kuat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PENDIDIKAN ================= -->
+    <section id="pendidikan">
+      <div class="sec-head reveal">
+        <p class="sec-eyebrow">Pendidikan</p>
+        <h2 class="sec-title">Latar Belakang Akademik</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="edu-card reveal">
+        <h3>Universitas Riau</h3>
+        <div class="deg">S.Kom — Ilmu Komputer</div>
+        <div class="year">2019 – 2025 • Pekanbaru, Riau</div>
+        <p>
+          Skripsi:
+          <em
+            >"Implementasi Metode Random Forest dalam Menentukan Kelulusan
+            beasiswa KIP-Kuliah di Universitas Riau"</em
+          >
+          — penerapan machine learning untuk pengambilan keputusan berbasis
+          data.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= KONTAK ================= -->
+    <section id="kontak" class="alt">
+      <div class="contact-wrap reveal">
+        <p class="sec-eyebrow">Kontak</p>
+        <h2 class="sec-title">Mari Terhubung</h2>
+        <div class="sec-line" style="margin: 16px auto 22px"></div>
+        <p style="color: var(--muted)">
+          Terbuka untuk peluang kerja, kolaborasi, maupun diskusi seputar IT
+          Support & Infrastructure.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:harahapsyahrul60@gmail.com"
+            >✉️ harahapsyahrul60@gmail.com</a
+          >
+          <a href="tel:+6281262477848">📱 0812 6247 7848</a>
+          <a
+            href="https://linkedin.com/in/syahrul-efendi-harahap"
+            target="_blank"
+            >💼 LinkedIn</a
+          >
+          <!-- ✏️ GITHUB: hapus komentar setelah repo siap
+      <a href="https://github.com/username-kamu" target="_blank">🐙 GitHub</a>
+      -->
+          <span class="contact-links" style="padding: 12px 24px"
+            >📍 Riau, Indonesia</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 <span class="gold">Syahrul Efendi Harahap</span> —</footer>
+
+    <script>
+      // Navbar berubah saat scroll
+      const nav = document.getElementById("navbar");
+      window.addEventListener("scroll", () =>
+        nav.classList.toggle("scrolled", window.scrollY > 40),
+      );
+
+      // Menu mobile
+      const burger = document.getElementById("hamburger");
+      const links = document.getElementById("navLinks");
+      burger.addEventListener("click", () => links.classList.toggle("open"));
+      links
+        .querySelectorAll("a")
+        .forEach((a) =>
+          a.addEventListener("click", () => links.classList.remove("open")),
+        );
+
+      // Animasi reveal saat scroll
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
